@@ -50,9 +50,12 @@ tasks.withType<Jar> {
     }
 }
 
-configurations.all {
-    attributes {
-        attribute(Attribute.of("ui", String::class.java), "awt")
+// Only resolvable configurations accept attributes in Gradle 9+
+configurations.configureEach {
+    if (isCanBeResolved) {
+        attributes {
+            attribute(Attribute.of("ui", String::class.java), "awt")
+        }
     }
 }
 
