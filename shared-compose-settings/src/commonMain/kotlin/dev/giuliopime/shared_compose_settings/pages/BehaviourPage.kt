@@ -34,7 +34,8 @@ fun BehaviourPage(
         onTimeChange = {
             viewModel.setBreakDuration(it)
         },
-        name = "Break duration"
+        name = "Break duration",
+        allowSeconds = true
     )
 
     Spacer(Modifier.height(16.dp))

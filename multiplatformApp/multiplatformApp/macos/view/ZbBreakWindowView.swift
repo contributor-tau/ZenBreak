@@ -75,7 +75,7 @@ struct ZbBreakWindowView: View {
                 .opacity(0.7)
         )
         .onAppear {
-            withAnimation(Animation.linear(duration: Double(viewModel.settings.breakDuration / 1000))) {
+            withAnimation(Animation.linear(duration: Double(viewModel.settings.breakDuration) / 1000)) {
                 percentage = 0.0
             }
         }

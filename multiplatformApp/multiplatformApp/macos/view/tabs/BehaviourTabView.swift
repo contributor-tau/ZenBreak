@@ -20,14 +20,29 @@ struct BehaviourTabView: View {
         }
     )}
     
+    /// Break duration in seconds
     private var duration: Binding<Int64> { Binding(
         get: {
-            viewModel.settings.breakDuration / 60000
+            viewModel.settings.breakDuration / 1000
         },
         set: { duration in
-            viewModel.setBreakDuration(duration: duration * 60000)
+            viewModel.setBreakDuration(duration: min(max(duration, 1), 3600) * 1000)
         }
     )}
+    
+    /// Formats a number of seconds as minutes and seconds, e.g. "1 min 30 sec"
+    private func formatSeconds(_ totalSeconds: Int64) -> String {
+        let minutes = totalSeconds / 60
+        let seconds = totalSeconds % 60
+        
+        if minutes == 0 {
+            return "\(seconds) sec"
+        } else if seconds == 0 {
+            return "\(minutes) min"
+        } else {
+            return "\(minutes) min \(seconds) sec"
+        }
+    }
     
     private var snoozeDuration: Binding<Int64> { Binding(
         get: {
@@ -64,10 +79,18 @@ struct BehaviourTabView: View {
                 Text("\(frequency.wrappedValue) min")
             }
             
-            Stepper(value: duration, in: 1 ... 60) {
+            HStack {
                 Text("Break duration")
                     .frame(maxWidth: .infinity, alignment: .leading)
-                Text("\(duration.wrappedValue) min")
+                Text(formatSeconds(duration.wrappedValue))
+                    .foregroundStyle(.secondary)
+                TextField("Break duration", value: duration, format: .number.grouping(.never))
+                    .labelsHidden()
+                    .multilineTextAlignment(.trailing)
+                    .frame(width: 56)
+                Text("sec")
+                Stepper("Break duration", value: duration, in: 1 ... 3600)
+                    .labelsHidden()
             }
             
             Toggle(isOn: skipping) {
